@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Not real Yahoo data. -->
+<fantasy_content>
+  <league>
+    <league_key>499.l.90210</league_key>
+    <settings>
+      <roster_positions>
+        <roster_position><position>QB</position><count>1</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>WR</position><count>2</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>RB</position><count>2</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>TE</position><count>1</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>W/R/T</position><count>1</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>K</position><count>1</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>DEF</position><count>1</count><is_starting_position>1</is_starting_position></roster_position>
+        <roster_position><position>BN</position><count>4</count><is_starting_position>0</is_starting_position></roster_position>
+        <roster_position><position>IR</position><count>1</count><is_starting_position>0</is_starting_position></roster_position>
+      </roster_positions>
+    </settings>
+  </league>
+</fantasy_content>

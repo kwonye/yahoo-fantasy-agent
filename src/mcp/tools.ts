@@ -6,6 +6,8 @@ import type {
 import * as z from "zod/v4";
 import { writeOperations } from "./write-operations.js";
 import { registerAgentTools, agentToolNames } from "../agent/tools.js";
+import { teamKeySchema } from "../agent/schema.js";
+import { fetchLineupDigest } from "../digest/lineup.js";
 import {
   appendQuery,
   matrix,
@@ -459,6 +461,28 @@ function registerReadTools(server: McpServer, api: YahooApi): void {
   );
 }
 
+function registerDigestTools(server: McpServer, api: YahooApi): void {
+  const schema = z
+    .object({
+      teamKey: teamKeySchema.describe("Yahoo team key, such as 461.l.1000.t.1"),
+      week: z
+        .number()
+        .int()
+        .positive()
+        .max(25)
+        .optional()
+        .describe("Fantasy week; defaults to the league's current week"),
+    })
+    .strict();
+  add(
+    server,
+    "yahoo_team_lineup_digest",
+    "Read-only weekly lineup digest: starters, bench, slot capacity, bye-week and injury flags, eligible bench alternatives, matchup context, and explanations for any data Yahoo did not return. Uses GET requests only and never changes the lineup.",
+    schema,
+    ({ teamKey: value, week }) => fetchLineupDigest(api, value, week),
+  );
+}
+
 function registerWriteTools(server: McpServer, api: YahooApi): void {
   for (const [name, operation] of writeOperations(api)) {
     add(
@@ -497,6 +521,7 @@ export function registerYahooTools(
 ): void {
   registerDiagnosticTool(server, runtime);
   registerReadTools(server, runtime.yahoo);
+  registerDigestTools(server, runtime.yahoo);
   registerWriteTools(server, runtime.yahoo);
   registerAdvancedGet(server, runtime.yahoo);
   registerAgentTools(server, runtime);
@@ -530,6 +555,7 @@ export const toolNames = [
   "yahoo_team_roster",
   "yahoo_team_draft_results",
   "yahoo_team_matchups",
+  "yahoo_team_lineup_digest",
   "yahoo_player",
   "yahoo_player_stats",
   "yahoo_player_ownership",

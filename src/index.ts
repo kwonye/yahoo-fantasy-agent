@@ -30,6 +30,15 @@ export type {
   AgentRun,
 } from "./agent/schema.js";
 export type { McpRuntime, YahooApi } from "./mcp/types.js";
+export { buildLineupDigest, fetchLineupDigest } from "./digest/lineup.js";
+export type {
+  LineupDigest,
+  LineupDigestSources,
+  DigestFlag,
+  DigestMissingData,
+  DigestPlayer,
+  DigestSlot,
+} from "./digest/lineup.js";
 export * from "./yahoo/index.js";
 export { isLoopbackHost, loadHttpConfig } from "./config.js";
 export type {

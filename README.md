@@ -197,7 +197,20 @@ The registered read tool names are:
 - Player: `yahoo_player`, `yahoo_player_stats`, `yahoo_player_ownership`,
   `yahoo_player_percent_owned`, `yahoo_player_draft_analysis`.
 - Transaction: `yahoo_transaction`, `yahoo_transaction_players`.
+- Digest: `yahoo_team_lineup_digest`.
 - Advanced: `yahoo_advanced_get`.
+
+`yahoo_team_lineup_digest` takes a `teamKey` and an optional `week` (the
+league's current week by default). It uses GET requests only and never changes
+a lineup. It reports starters, bench, and reserve players, slot capacity, and
+flags for empty starting slots, starters on bye, starters with a Yahoo injury
+status, ineligible or over-capacity placements, and locked starters. Flags can
+list unlocked, eligible bench players as considerations, not recommendations.
+`missingData` explains each field Yahoo did not return, such as projections,
+bye weeks, eligibility, settings, or matchup data, and what the digest could
+not check as a result. The digest does not invent projections. If league,
+settings, or matchup reads fail, the digest still returns and explains the
+gap. If the roster cannot be read, the tool returns an error.
 
 ### Write tools
 

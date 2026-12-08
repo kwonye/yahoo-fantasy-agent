@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Not real Yahoo data. -->
+<fantasy_content>
+  <league>
+    <league_key>499.l.90210</league_key>
+    <name>Synthetic Test League</name>
+    <season>2026</season>
+    <current_week>10</current_week>
+    <is_finished>0</is_finished>
+  </league>
+</fantasy_content>

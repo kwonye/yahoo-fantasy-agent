@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Names and keys are invented; not real Yahoo data. -->
+<fantasy_content>
+  <team>
+    <team_key>499.l.90210.t.3</team_key>
+    <name>Synthetic Sliders</name>
+    <roster>
+      <coverage_type>week</coverage_type>
+      <week>10</week>
+      <is_editable>1</is_editable>
+      <players count="11">
+      <player>
+        <player_key>499.p.1</player_key>
+        <name><full>Alpha Quarterback</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>10</week></bye_weeks>
+        <eligible_positions><position>QB</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>QB</position></selected_position>
+        <is_editable>1</is_editable>
+        <player_projected_points><coverage_type>week</coverage_type><week>10</week><total>18.4</total></player_projected_points>
+      </player>
+      <player>
+        <player_key>499.p.2</player_key>
+        <name><full>Bravo Receiver</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>7</week></bye_weeks>
+        <eligible_positions><position>WR</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>WR</position></selected_position>
+        <is_editable>1</is_editable>
+        <player_projected_points><coverage_type>week</coverage_type><week>10</week><total>12.1</total></player_projected_points>
+      </player>
+      <player>
+        <player_key>499.p.3</player_key>
+        <name><full>Charlie Receiver</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>8</week></bye_weeks>
+        <status>Q</status>
+        <eligible_positions><position>WR</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>WR</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.4</player_key>
+        <name><full>Delta Runner</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>6</week></bye_weeks>
+        <status>O</status>
+        <eligible_positions><position>RB</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>RB</position></selected_position>
+        <is_editable>0</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.5</player_key>
+        <name><full>Echo Tightend</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <eligible_positions><position>TE</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>TE</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.6</player_key>
+        <name><full>Foxtrot Flex</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>9</week></bye_weeks>
+        <eligible_positions><position>WR</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>W/R/T</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.7</player_key>
+        <name><full>Golf Kicker</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>11</week></bye_weeks>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>K</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.8</player_key>
+        <name><full>Hotel Runner</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>12</week></bye_weeks>
+        <eligible_positions><position>RB</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>BN</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.9</player_key>
+        <name><full>India Quarterback</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>5</week></bye_weeks>
+        <eligible_positions><position>QB</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>BN</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.10</player_key>
+        <name><full>Juliet Receiver</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>10</week></bye_weeks>
+        <eligible_positions><position>WR</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>BN</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      <player>
+        <player_key>499.p.11</player_key>
+        <name><full>Kilo Runner</full></name>
+        <editorial_team_abbr>SYN</editorial_team_abbr>
+        <bye_weeks><week>14</week></bye_weeks>
+        <status>IR</status>
+        <eligible_positions><position>RB</position><position>W/R/T</position></eligible_positions>
+        <selected_position><coverage_type>week</coverage_type><week>10</week><position>IR</position></selected_position>
+        <is_editable>1</is_editable>
+      </player>
+      </players>
+    </roster>
+  </team>
+</fantasy_content>

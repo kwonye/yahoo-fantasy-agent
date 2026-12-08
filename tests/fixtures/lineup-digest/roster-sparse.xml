@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture with deliberately omitted fields. Not real Yahoo data. -->
+<fantasy_content>
+  <team>
+    <team_key>499.l.90210.t.3</team_key>
+    <name>Synthetic Sliders</name>
+    <roster>
+      <coverage_type>week</coverage_type>
+      <players count="2">
+        <player>
+          <player_key>499.p.21</player_key>
+          <name><full>Lima Receiver</full></name>
+          <eligible_positions><position>WR</position></eligible_positions>
+          <selected_position><position>WR</position></selected_position>
+          <bye_weeks><week>9</week></bye_weeks>
+        </player>
+        <player>
+          <player_key>499.p.22</player_key>
+          <bye_weeks><week>9</week></bye_weeks>
+        </player>
+      </players>
+    </roster>
+  </team>
+</fantasy_content>

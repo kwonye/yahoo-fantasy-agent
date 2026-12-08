@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Not real Yahoo data. -->
+<fantasy_content>
+  <team>
+    <team_key>499.l.90210.t.3</team_key>
+    <matchups count="1">
+      <matchup>
+        <week>10</week>
+        <status>preevent</status>
+        <is_playoffs>0</is_playoffs>
+        <teams count="2">
+          <team>
+            <team_key>499.l.90210.t.3</team_key>
+            <name>Synthetic Sliders</name>
+            <team_points><coverage_type>week</coverage_type><week>10</week><total>0.00</total></team_points>
+            <team_projected_points><coverage_type>week</coverage_type><week>10</week><total>101.50</total></team_projected_points>
+          </team>
+          <team>
+            <team_key>499.l.90210.t.7</team_key>
+            <name>Synthetic Rivals</name>
+            <team_points><coverage_type>week</coverage_type><week>10</week><total>0.00</total></team_points>
+          </team>
+        </teams>
+      </matchup>
+    </matchups>
+  </team>
+</fantasy_content>
