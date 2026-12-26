@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Not real Yahoo data. -->
+<fantasy_content>
+  <team><team_key>499.l.90210.t.3</team_key><name>Synthetic Sliders</name></team>
+  <team>
+    <team_key>499.l.90210.t.8</team_key>
+    <name>Different Team</name>
+    <roster>
+      <week>10</week>
+      <players count="1">
+        <player>
+          <player_key>499.p.31</player_key>
+          <name><full>Unrelated Starter</full></name>
+          <selected_position><position>QB</position></selected_position>
+          <eligible_positions><position>QB</position></eligible_positions>
+          <bye_weeks><week>10</week></bye_weeks>
+        </player>
+      </players>
+    </roster>
+  </team>
+</fantasy_content>

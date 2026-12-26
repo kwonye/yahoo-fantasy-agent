@@ -210,7 +210,10 @@ list unlocked, eligible bench players as considerations, not recommendations.
 bye weeks, eligibility, settings, or matchup data, and what the digest could
 not check as a result. The digest does not invent projections. If league,
 settings, or matchup reads fail, the digest still returns and explains the
-gap. If the roster cannot be read, the tool returns an error.
+gap. If the roster cannot be read, the tool returns an error. If Yahoo
+responds but supplies no players for the requested team, the digest reports
+missing lineup data rather than empty-slot warnings. Opponent totals are
+included only when the requested team has one identifiable matchup.
 
 ### Write tools
 

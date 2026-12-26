@@ -153,10 +153,6 @@ function playerName(player: Obj): string {
   );
 }
 
-function teamOf(document: Obj, teamKey: string): Obj {
-  return named(document, "team").find((t) => t.team_key === teamKey) ?? {};
-}
-
 function describe(player: DigestPlayer): string {
   return player.name
     ? `${player.name} (${player.playerKey})`
@@ -170,8 +166,11 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
   const { teamKey } = sources;
   const leagueKey = teamKey.split(".t.")[0]!;
   const league = named(sources.league, "league")[0];
-  const team = teamOf(sources.roster, teamKey);
-  const roster = named(team, "roster")[0] ?? named(sources.roster, "roster")[0];
+  const rosterTeams = named(sources.roster, "team");
+  const team = rosterTeams.find((t) => scalar(t.team_key) === teamKey);
+  // Bare, already-scoped roster resources are supported, but a team wrapper
+  // is authoritative: never fall through to another team's roster.
+  const roster = named(rosterTeams.length ? team : sources.roster, "roster")[0];
 
   if (sources.leagueError !== undefined)
     missing.push({
@@ -204,7 +203,7 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
       scope: "roster",
       field: "roster",
       explanation: "Yahoo returned no roster resource for this team.",
-      impact: "No lineup can be summarized.",
+      impact: "Lineup assignments and slot occupancy cannot be verified.",
     });
   const rawPlayers = named(roster, "player");
   if (roster && rawPlayers.length === 0)
@@ -212,7 +211,7 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
       scope: "roster",
       field: "players",
       explanation: "Yahoo returned a roster with no players.",
-      impact: "No lineup can be summarized.",
+      impact: "Lineup assignments and slot occupancy cannot be verified.",
     });
   const rosterWeek = num(object(roster).week);
   if (week !== undefined && rosterWeek !== undefined && rosterWeek !== week)
@@ -370,6 +369,7 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
     return alternatives.length ? { benchAlternatives: alternatives } : {};
   };
 
+  const hasRosterPlayers = starters.length + bench.length + reserve.length > 0;
   const slots: DigestSlot[] = [];
   for (const raw of rosterPositions) {
     const position = scalar(raw.position);
@@ -385,6 +385,8 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
       });
       continue;
     }
+    // A missing or empty player response does not prove the lineup is empty.
+    if (!hasRosterPlayers) continue;
     const startingFlag = scalar(raw.is_starting_position);
     const starting =
       startingFlag === undefined
@@ -476,26 +478,43 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
       impact: "Opponent and matchup totals are not included.",
     });
   else if (sources.matchups !== undefined) {
-    const found = named(sources.matchups, "matchup").find(
-      (m) => week === undefined || num(m.week) === week,
-    );
-    if (!found)
+    const matchupWeek = week ?? rosterWeek;
+    const candidates = named(sources.matchups, "matchup").flatMap((data) => {
+      if (matchupWeek !== undefined && num(data.week) !== matchupWeek)
+        return [];
+      const teams = named(data, "team");
+      const own = teams.find((t) => scalar(t.team_key) === teamKey);
+      return own ? [{ data, own, teams }] : [];
+    });
+    const [candidate] = candidates;
+    const period =
+      matchupWeek === undefined ? "the current period" : `week ${matchupWeek}`;
+    if (!candidate)
       missing.push({
         scope: "matchup",
         field: "matchup",
-        explanation: `Yahoo returned no matchup for ${week === undefined ? "the current period" : `week ${week}`}.`,
+        explanation: `Yahoo returned no matchup involving this team in ${period}.`,
         impact:
           "Opponent context is unavailable (for example a playoff bye, elimination, or an unscheduled week).",
       });
+    else if (candidates.length > 1)
+      missing.push({
+        scope: "matchup",
+        field: "matchup",
+        explanation: `Yahoo returned multiple possible matchups for this team in ${period}.`,
+        impact: "No single opponent or matchup total can be reported.",
+      });
     else {
-      const teams = named(found, "team");
-      const own = teams.find((t) => t.team_key === teamKey);
-      const opponent = teams.find((t) => t.team_key !== teamKey);
+      const { data: found, own, teams } = candidate;
+      const opponent = teams.find((t) => {
+        const key = scalar(t.team_key);
+        return key !== undefined && key !== "" && key !== teamKey;
+      });
       const opponentTeamKey = scalar(opponent?.team_key);
       const opponentName = scalar(opponent?.name);
       const status = scalar(found.status);
-      const teamPoints = total(own?.team_points);
-      const teamProjectedPoints = total(own?.team_projected_points);
+      const teamPoints = total(own.team_points);
+      const teamProjectedPoints = total(own.team_projected_points);
       const opponentPoints = total(opponent?.team_points);
       const opponentProjectedPoints = total(opponent?.team_projected_points);
       matchup = {
@@ -539,7 +558,7 @@ export function buildLineupDigest(sources: LineupDigestSources): LineupDigest {
     `${warnings} warning(s), ${flags.length - warnings} notice(s)`,
     `${missing.length} missing-data item(s)`,
   ].join("; ");
-  const teamName = scalar(team.name);
+  const teamName = scalar(team?.name);
   const season = scalar(league?.season);
   return {
     readOnly: true,

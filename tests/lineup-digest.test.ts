@@ -258,6 +258,71 @@ describe("weekly lineup digest", () => {
     ).toEqual(["499.p.7"]);
   });
 
+  it("only reports matchups involving the requested team and week", async () => {
+    const calls: Calls = { gets: [], writes: [] };
+    const api = fixtureApi(
+      {
+        ...fullRoutes,
+        [`team/${TEAM}/matchups;weeks=10`]: "matchups-mixed.xml",
+      },
+      calls,
+    );
+    const digest = await fetchLineupDigest(api, TEAM);
+
+    expect(digest.matchup).toEqual({
+      status: "preevent",
+      opponentTeamKey: "499.l.90210.t.7",
+      opponentName: "Correct Opponent",
+      teamPoints: 0,
+      teamProjectedPoints: 92.5,
+      opponentProjectedPoints: 87,
+    });
+    expect(calls.writes).toEqual([]);
+  });
+
+  it("uses the roster's week to identify the matchup when league week is missing", () => {
+    const digest = buildLineupDigest({
+      teamKey: TEAM,
+      league: fixture("league-no-week.xml"),
+      roster: fixture("roster-week10.xml"),
+      matchups: fixture("matchups-mixed.xml"),
+    });
+
+    expect(digest.weekSource).toBe("unknown");
+    expect(digest.matchup?.opponentName).toBe("Correct Opponent");
+  });
+
+  it("does not guess which matchup is current when the period is unknown", () => {
+    const digest = buildLineupDigest({
+      teamKey: TEAM,
+      league: fixture("league-no-week.xml"),
+      roster: fixture("roster-sparse.xml"),
+      matchups: fixture("matchups-mixed.xml"),
+    });
+
+    expect(digest.matchup).toBeUndefined();
+    const issue = digest.missingData.find((item) => item.scope === "matchup");
+    expect(issue?.field).toBe("matchup");
+    expect(issue?.explanation).toContain("multiple");
+  });
+
+  it("does not report another team's roster or warn about empty slots without roster data", () => {
+    const digest = buildLineupDigest({
+      teamKey: TEAM,
+      requestedWeek: 10,
+      roster: fixture("roster-unrelated.xml"),
+      settings: fixture("settings.xml"),
+    });
+
+    expect(digest.teamName).toBe("Synthetic Sliders");
+    expect(digest.starters).toEqual([]);
+    expect(digest.bench).toEqual([]);
+    expect(digest.reserve).toEqual([]);
+    expect(digest.slots).toEqual([]);
+    expect(digest.flags).toEqual([]);
+    expect(missingFields(digest)).toContain("roster:roster");
+  });
+
   it("flags ineligible and over-capacity placements", () => {
     const roster = fixture("roster-week10.xml");
     const text = JSON.stringify(roster)

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture. Not real Yahoo data. -->
+<fantasy_content>
+  <team>
+    <team_key>499.l.90210.t.3</team_key>
+    <matchups count="3">
+      <matchup>
+        <week>10</week>
+        <status>postevent</status>
+        <teams count="2">
+          <team><team_key>499.l.90210.t.4</team_key><name>Unrelated One</name></team>
+          <team><team_key>499.l.90210.t.5</team_key><name>Unrelated Two</name></team>
+        </teams>
+      </matchup>
+      <matchup>
+        <week>9</week>
+        <status>postevent</status>
+        <teams count="2">
+          <team><team_key>499.l.90210.t.3</team_key></team>
+          <team><team_key>499.l.90210.t.6</team_key><name>Previous Opponent</name></team>
+        </teams>
+      </matchup>
+      <matchup>
+        <week>10</week>
+        <status>preevent</status>
+        <teams count="3">
+          <team><name>Missing Team Key</name></team>
+          <team>
+            <team_key>499.l.90210.t.3</team_key>
+            <team_points><total>0</total></team_points>
+            <team_projected_points><total>92.5</total></team_projected_points>
+          </team>
+          <team>
+            <team_key>499.l.90210.t.7</team_key>
+            <name>Correct Opponent</name>
+            <team_projected_points><total>87</total></team_projected_points>
+          </team>
+        </teams>
+      </matchup>
+    </matchups>
+  </team>
+</fantasy_content>
